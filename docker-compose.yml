@@ -2,8 +2,6 @@ services:
   unbound:
     container_name: unbound
     image: ghcr.io/wh0else/unbound:latest
-    networks:
-      - inet6
     ports:
       # Loopback only: without 127.0.0.1 Docker opens the port on every address
       - "127.0.0.1:5335:5335/udp"
@@ -13,12 +11,3 @@ services:
     volumes:
       - ./unbound:/etc/unbound:ro
     restart: unless-stopped
-
-networks:
-  inet6:
-    driver: bridge
-    enable_ipv6: true
-    ipam:
-      driver: default
-      config:
-        - subnet: "2001:67c:228c:100::/64"
