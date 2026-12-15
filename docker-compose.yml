@@ -1,0 +1,10 @@
+services:
+  unbound:
+    container_name: unbound
+    image: ghcr.io/wh0else/unbound:latest
+    network_mode: host
+    environment:
+      TZ: 'Europe/Oslo'
+    volumes:
+      - ./unbound:/etc/unbound:ro
+    restart: unless-stopped
